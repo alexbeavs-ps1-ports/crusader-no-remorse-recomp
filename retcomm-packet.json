@@ -1,0 +1,98 @@
+{
+  "format_version": 1,
+  "id": "crusader-no-remorse-psx",
+  "name": "Crusader - No Remorse",
+  "kind": "recomp",
+  "platform": "psx",
+  "source_repo": "crusader-no-remorse-recomp",
+  "rom_identity": {
+    "crc32": [
+      "9aae090f"
+    ],
+    "md5": [
+      "7741b7ee5dcc1dd780289d7bc21f6e8f"
+    ],
+    "sha1": [
+      "36cb734ea9a12ff8e94639e276885cecf48bb219"
+    ],
+    "disc_serials": [
+      "SLES-00587"
+    ],
+    "sizes": [
+      702062592
+    ],
+    "filenames": [
+      "Crusader - No Remorse (Europe).cue",
+      "Crusader - No Remorse (Europe).bin"
+    ],
+    "track_counts": [
+      1
+    ],
+    "disc_fps": [
+      "f3063258c57e5e658326c6ec9eecb13d814f84d2f884902bfa55aacdc1c15978"
+    ],
+    "require_cue": true
+  },
+  "rom_extensions": [
+    ".cue",
+    ".bin",
+    ".chd"
+  ],
+  "bios_identity": {
+    "required": true,
+    "name": "SCPH5552.BIN",
+    "profile": "SCPH5552",
+    "crc32": [
+      "d786f0b9"
+    ],
+    "md5": [
+      "32736f17079d0b2b7024407c39bd3050"
+    ],
+    "sha1": [
+      "f6bc2d1f5eb6593de7d089c425ac681d6fffd3f0"
+    ],
+    "sha256": [
+      "1faaa18fa820a0225e488d9f086296b8e6c46df739666093987ff7d8fd352c09"
+    ],
+    "sizes": [
+      524288
+    ],
+    "filenames": [
+      "SCPH5552.BIN"
+    ]
+  },
+  "release": {
+    "github": "alexbeavs-ps1-ports/crusader-no-remorse-recomp",
+    "allow_prerelease": false,
+    "asset_glob": {
+      "windows-x64": "crusader-no-remorse-*-windows-x64.zip",
+      "linux-x64": "crusader-no-remorse-*-linux-x64.zip",
+      "macos-arm64": "crusader-no-remorse-*-macos-arm64.zip",
+      "macos-x64": "crusader-no-remorse-*-macos-x64.zip"
+    }
+  },
+  "launch": {
+    "windows": "crusader_no_remorse.exe",
+    "linux": "crusader_no_remorse",
+    "macos": "crusader_no_remorse"
+  },
+  "build": {
+    "source": {
+      "github": "alexbeavs-ps1-ports/crusader-no-remorse-recomp",
+      "ref": ""
+    },
+    "toolchain": {
+      "id": "cmake-clang-v1",
+      "min_version": "1.0.14"
+    },
+    "generate": {
+      "engine": "psxrecomp",
+      "config": "game.toml"
+    },
+    "cmake": {
+      "build_dir": "build",
+      "target": "psx-runtime",
+      "config": "Release"
+    }
+  }
+}

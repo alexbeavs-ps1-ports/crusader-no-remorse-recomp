@@ -1,0 +1,59 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Crusader - No Remorse"
+id = "SLES-00587"
+players = 1
+exe = "disc/SLES_005.87"
+disc = "disc/Crusader - No Remorse (Europe).cue"
+discs = ["disc/Crusader - No Remorse (Europe).cue"]
+disc_serials = ["SLES-00587"]
+load_address = "0x80010000"
+entry_pc = "0x8004B540"
+text_size = "0x000A4000"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Crusader - No Remorse (Europe).bin"
+cue_name = "Crusader - No Remorse (Europe).cue"
+boot_exe = "SLES_005.87"
+known_sizes = [702062592]
+known_md5 = [
+  "7741b7ee5dcc1dd780289d7bc21f6e8f",
+]
+known_sha1 = [
+  "36cb734ea9a12ff8e94639e276885cecf48bb219",
+]
+known_crc32 = [
+  "9aae090f",
+]
+
+[recompiler]
+bios_config = "psxrecomp/bios/SCPH5552.toml"
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+openbios = false
+bios_hle = false
+window_title = "Crusader - No Remorse Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "f3063258c57e5e658326c6ec9eecb13d814f84d2f884902bfa55aacdc1c15978"
